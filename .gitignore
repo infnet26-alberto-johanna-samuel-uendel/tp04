@@ -23,6 +23,7 @@ htmlcov/
 .env.*
 
 # Build e distribuição
+pentest/scripts
 build/
 dist/
 *.egg-info/
@@ -43,3 +44,9 @@ Thumbs.db
 # Certificado TLS autoassinado gerado pelo fastapi/run_https.py (chave privada nunca vai para o Git)
 fastapi/certs/
 *.pem
+
+# Tokens/segredos gerados pelos scripts de pentest (nunca versionar)
+pentest/scripts/.jwt_token
+pentest/scripts/.jwt_secret
+.jwt_token
+.jwt_secret
