@@ -5,6 +5,10 @@ import requests                                                #
 from openai import AsyncOpenAI
 from agents import function_tool, Agent, Runner, ModelSettings, OpenAIChatCompletionsModel  # OpenAI Agents SDK (compatível com o Groq)
 
+# pega a porta onde a API esta rodando (no Render vem em PORT, no PC usa 8000)
+PORTA = os.environ.get("PORT", "8000")
+BASE_URL = f"http://127.0.0.1:{PORTA}"
+
 # System prompt: regras fixas de comportamento do agente
 instructions = """
 Você é um agente de atendimento ao cliente.
@@ -22,7 +26,7 @@ def classificar_intencao(texto: str) -> str:
 
     # A rota /classify exige JWT, necessário login pra pegar o token
     login = requests.post(
-        "http://127.0.0.1:8000/auth/token",
+        f"{BASE_URL}/auth/token",
         data={"username": "admin", "password": "admin"},   # usuario de teste
         timeout=5
     )
@@ -31,7 +35,7 @@ def classificar_intencao(texto: str) -> str:
 
     # chama a rota /classify mandando o token no header
     response = requests.post(
-        "http://127.0.0.1:8000/classify",
+        f"{BASE_URL}/classify",
         json={"message": texto},
         headers={"Authorization": f"Bearer {token}"},
         timeout=5
